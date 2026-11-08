@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0ea5e9">
+  <meta name="description" content="مكتبة مركز الحاسوب وتقنية المعلومات - جامعة إب. منصة الكتب والملخصات والموارد الأكاديمية">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>مكتبة مركز الحاسوب | جامعة إب</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect fill='%230ea5e9' width='192' height='192' rx='32'/%3E%3Ctext x='96' y='120' font-size='80' text-anchor='middle' fill='white'%3E📚%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Secret Tap Area for Admin -->
+  <div id="secretTapArea" title=""></div>
+
+  <!-- Admin Login Overlay -->
+  <div class="admin-login-overlay" id="adminLoginOverlay">
+    <div class="admin-login-box">
+      <div class="lock-icon">🔒</div>
+      <h2>لوحة التحكم</h2>
+      <p>الرجاء إدخال رمز الدخول السري</p>
+      <div class="form-group" style="text-align:right">
+        <input type="password" id="adminPass" class="form-control" placeholder="رمز الدخول السري" style="text-align:center;font-size:1.1rem;letter-spacing:2px">
+      </div>
+      <button class="btn btn-primary btn-lg" style="width:100%;margin-top:0.5rem" onclick="verifyAdmin()">دخول</button>
+      <button class="btn btn-secondary" style="width:100%;margin-top:0.75rem" onclick="hideAdminLogin()">إلغاء</button>
+    </div>
+  </div>
+
+  <!-- PWA Install Banner -->
+  <div class="pwa-banner" id="pwaBanner">
+    <span style="font-size:1.5rem">📱</span>
+    <p>ثبت التطبيق على هاتفك للوصول السريع والعمل بدون إنترنت</p>
+    <button class="btn btn-primary" onclick="installPWA()">تثبيت</button>
+    <button class="btn btn-secondary btn-sm" onclick="document.getElementById('pwaBanner').classList.remove('active')">لاحقاً</button>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-section" onclick="showHome()" style="cursor:pointer">
+        <div class="logo-icon">📚</div>
+        <div class="logo-text">
+          <span class="logo-title">مكتبة مركز الحاسوب</span>
+          <span class="logo-subtitle">جامعة إب - IUCCIT</span>
+        </div>
+      </div>
+
+      <div class="search-container">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="searchInput" placeholder="ابحث عن كتاب، ملخص، نموذج اختبار...">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-link active" onclick="showHome()">
+          <span>🏠</span> الرئيسية
+        </button>
+        <button class="nav-link" onclick="showUploadModal()">
+          <span>⬆️</span> رفع ملف
+        </button>
+        <button class="nav-link" onclick="window.location.href='achievements.html'">
+          <span>🏆</span> إنجازاتي
+        </button>
+        <button class="nav-link" id="authBtn" onclick="showAuthModal()">
+          <span>👤</span> تسجيل الدخول
+        </button>
+        <div id="userMenu" style="display:none"></div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Home Page -->
+    <div id="homePage">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-content">
+          <h1>📚 مكتبة مركز الحاسوب وتقنية المعلومات</h1>
+          <p>منصتك الأكاديمية الشاملة لجميع الكتب والملخصات ونماذج الاختبارات لطلاب مركز الحاسوب - جامعة إب</p>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="hero-stat-value" id="statFiles">0</span>
+              <span class="hero-stat-label">ملف متاح</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-value" id="statUsers">0</span>
+              <span class="hero-stat-label">طالب مسجل</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-value" id="statVisits">0</span>
+              <span class="hero-stat-label">زيارة</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Telegram Section -->
+      <div class="container">
+        <div class="telegram-section">
+          <span class="tg-icon">✈️</span>
+          <div>
+            <h3>قناة مركز الحاسوب على تلجرام</h3>
+            <p>تابعنا للحصول على أحدث الكتب والملخصات والموارد الأكاديمية</p>
+          </div>
+          <a href="https://t.me/IUCCIT" target="_blank" class="btn">انضم للقناة</a>
+          <a href="https://t.me/IUCCITBOT" target="_blank" class="btn" style="background:rgba(255,255,255,0.9);color:#0088cc;margin-right:0.5rem">البوت</a>
+        </div>
+
+        <!-- Specializations -->
+        <h2 class="section-title">
+          <span>🎓</span> التخصصات الأكاديمية
+        </h2>
+        <p class="section-subtitle">اختر تخصصك لاستعراض المواد والملفات المتاحة</p>
+
+        <div class="specs-grid" id="specsGrid"></div>
+
+        <!-- Upload CTA -->
+        <div style="background:linear-gradient(135deg, var(--primary-light), white);border-radius:var(--radius-lg);padding:2.5rem;text-align:center;border:2px dashed var(--primary);margin:3rem 0">
+          <span style="font-size:3rem;display:block;margin-bottom:1rem">⬆️</span>
+          <h3 style="font-size:1.5rem;font-weight:800;margin-bottom:0.5rem">شارك معرفتك مع زملائك</h3>
+          <p style="color:var(--gray-500);margin-bottom:1.5rem;max-width:500px;margin-left:auto;margin-right:auto">ارفع كتبك وملخصاتك ونماذج اختباراتك لتساعد الطلاب الآخرين في مسيرتهم الأكاديمية</p>
+          <button class="btn btn-primary btn-lg" onclick="showUploadModal()">
+            <span>📤</span> رفع ملف جديد
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Specialty Page -->
+    <div class="specialty-page" id="specialtyPage">
+      <div style="padding:2rem 0;background:linear-gradient(135deg, var(--primary), var(--secondary));color:white" id="specColor">
+        <div class="container" style="display:flex;align-items:center;gap:1rem">
+          <span id="specIcon" style="font-size:3rem"></span>
+          <div>
+            <button class="back-btn" onclick="showHome()" style="margin-bottom:0.5rem;background:rgba(255,255,255,0.2);color:white;border:none">
+              <span>→</span> العودة للرئيسية
+            </button>
+            <h1 id="specTitle" style="font-size:2rem;font-weight:900"></h1>
+            <p id="specDesc" style="opacity:0.9;margin-top:0.25rem"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- Upload Section -->
+        <div class="upload-section" onclick="document.getElementById('uploadFile').click()" style="cursor:pointer">
+          <span class="upload-icon">📤</span>
+          <h3>ارفع ملفاتك هنا</h3>
+          <p>اسحب الملفات هنا أو انقر للاختيار من جهازك - PDF, Word, ZIP, صور, وغيرها</p>
+          <button class="btn btn-primary btn-lg" onclick="event.stopPropagation();showUploadModal()">
+            <span>⬆️</span> اختيار الملفات
+          </button>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs" id="categoryTabs"></div>
+
+        <!-- Files Grid -->
+        <div class="files-grid" id="filesGrid"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h4>📚 مكتبة مركز الحاسوب</h4>
+          <p>منصة أكاديمية شاملة لطلاب مركز الحاسوب وتقنية المعلومات - جامعة إب</p>
+          <p style="margin-top:1rem">صُنع بإتقان ❤️</p>
+        </div>
+        <div class="footer-section">
+          <h4>روابط سريعة</h4>
+          <a href="#" onclick="showHome();return false">الرئيسية</a>
+          <a href="#" onclick="showUploadModal();return false">رفع ملف</a>
+          <a href="achievements.html">إنجازات الباشمهندس</a>
+          <a href="https://t.me/IUCCIT" target="_blank">قناة التلجرام</a>
+        </div>
+        <div class="footer-section">
+          <h4>تواصل معنا</h4>
+          <a href="https://wa.me/967783701365" target="_blank">📱 واتساب: 783701365</a>
+          <a href="https://t.me/kshskshg" target="_blank">✈️ تلجرام: @kshskshg</a>
+          <a href="https://wa.me/967783701366" target="_blank">📱 واتساب إدارة: 783701366</a>
+        </div>
+        <div class="footer-section">
+          <h4>الباشمهندس خالد سلمان</h4>
+          <p>مؤسس المنصة ومطورها</p>
+          <p style="margin-top:0.5rem">👤 الباشمهندس خالد سلمان</p>
+          <p>📱 +967 783 701 365</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 مكتبة مركز الحاسوب - جامعة إب | جميع الحقوق محفوظة للباشمهندس خالد سلمان</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Upload Modal -->
+  <div class="modal-overlay" id="uploadModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>⬆️ رفع ملف جديد</h3>
+        <button class="modal-close" onclick="hideUploadModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="uploadForm">
+          <div class="form-group">
+            <label>اسم الملف / الملخص</label>
+            <input type="text" class="form-control" id="uploadName" placeholder="مثال: ملخص مادة الذكاء الاصطناعي - الترم الأول" required>
+          </div>
+          <div class="form-group">
+            <label>التخصص</label>
+            <select class="form-control" id="uploadSpecialty" required>
+              <option value="">اختر التخصص...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>الفئة</label>
+            <select class="form-control" id="uploadCategory" required>
+              <option value="books">📚 كتاب</option>
+              <option value="summaries">📝 ملخص</option>
+              <option value="exams">📋 نموذج اختبار</option>
+              <option value="images">🖼️ صور</option>
+              <option value="archives">📦 ملف مضغوط</option>
+              <option value="videos">🎬 فيديو</option>
+              <option value="audio">🎵 صوتي</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>وصف الملف (اختياري)</label>
+            <textarea class="form-control" id="uploadDesc" rows="3" placeholder="اكتب وصفاً مختصراً عن الملف..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>الملف</label>
+            <input type="file" class="form-control" id="uploadFile" accept=".pdf,.doc,.docx,.zip,.rar,.jpg,.jpeg,.png,.mp4,.mp3" onchange="handleFileSelect(this)" required>
+            <div id="uploadPreview"></div>
+          </div>
+          <div style="display:flex;gap:0.75rem;margin-top:1.5rem">
+            <button type="submit" class="btn btn-primary btn-lg" style="flex:1">
+              <span>⬆️</span> رفع الملف
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg" onclick="hideUploadModal()">إلغاء</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal" style="max-width:420px">
+      <div class="modal-header">
+        <h3>👤 حساب الطالب</h3>
+        <button class="modal-close" onclick="hideAuthModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+          <button class="auth-tab" data-tab="register" onclick="switchAuthTab('register')">إنشاء حساب</button>
+        </div>
+
+        <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" class="form-control" id="loginEmail" placeholder="example@email.com" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:0.5rem">دخول</button>
+        </form>
+
+        <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <label>الاسم الكامل</label>
+            <input type="text" class="form-control" id="regName" placeholder="محمد أحمد" required>
+          </div>
+          <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" class="form-control" id="regEmail" placeholder="example@email.com" required>
+          </div>
+          <div class="form-group" id="verificationSection" style="display:none">
+            <label>رمز التحقق</label>
+            <input type="text" class="form-control" id="regCode" placeholder="أدخل رمز التحقق المكون من 6 أرقام" maxlength="6" style="text-align:center;letter-spacing:4px;font-size:1.1rem">
+          </div>
+          <div style="display:flex;gap:0.75rem;margin-top:1rem">
+            <button type="button" class="btn btn-secondary" id="sendCodeBtn" onclick="sendVerificationCode()" style="flex:1">
+              <span>📧</span> إرسال رمز التحقق
+            </button>
+            <button type="submit" class="btn btn-primary" id="verifyBtn" style="display:none;flex:1">
+              <span>✅</span> إنشاء الحساب
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal" style="max-width:480px">
+      <div class="modal-header">
+        <h3>👤 حسابي</h3>
+        <button class="modal-close" onclick="document.getElementById('profileModal').classList.remove('active')">×</button>
+      </div>
+      <div class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Image Preview Modal -->
+  <div class="modal-overlay" id="imagePreviewModal">
+    <div class="modal" style="max-width:90vw;max-height:90vh">
+      <div class="modal-header">
+        <h3>🖼️ معاينة الصورة</h3>
+        <button class="modal-close" onclick="document.getElementById('imagePreviewModal').classList.remove('active')">×</button>
+      </div>
+      <div class="modal-body" style="padding:0">
+        <img style="width:100%;border-radius:0 0 var(--radius-lg) var(--radius-lg);display:block" src="" alt="Preview">
+      </div>
+    </div>
+  </div>
+
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

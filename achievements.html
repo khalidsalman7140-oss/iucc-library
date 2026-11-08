@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>إنجازاتي | الباشمهندس خالد سلمان</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .achievements-hero { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%); }
+    .timeline { position: relative; padding: 2rem 0; }
+    .timeline::before { content: ''; position: absolute; right: 24px; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--primary), var(--secondary)); border-radius: 3px; }
+    .timeline-item { position: relative; padding-right: 60px; margin-bottom: 2rem; }
+    .timeline-dot { position: absolute; right: 14px; top: 0; width: 24px; height: 24px; background: white; border: 4px solid var(--primary); border-radius: 50%; z-index: 1; }
+    .timeline-content { background: white; border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow); border: 1px solid var(--gray-100); }
+    .timeline-content h4 { font-weight: 800; margin-bottom: 0.5rem; color: var(--gray-900); }
+    .timeline-content p { color: var(--gray-600); font-size: 0.9rem; }
+    .platform-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+    .platform-card { background: white; border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); border: 1px solid var(--gray-100); transition: var(--transition); display: flex; flex-direction: column; }
+    .platform-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .platform-card .platform-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .platform-card h4 { font-weight: 800; margin-bottom: 0.5rem; color: var(--gray-900); }
+    .platform-card p { color: var(--gray-500); font-size: 0.9rem; flex: 1; margin-bottom: 1rem; }
+    .platform-card a { color: var(--primary); text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; }
+    .platform-card a:hover { gap: 0.6rem; }
+    .yemen-digital-banner { background: linear-gradient(135deg, #dc2626, #991b1b); color: white; border-radius: var(--radius-lg); padding: 2rem; text-align: center; margin-bottom: 2rem; }
+    .yemen-digital-banner h2 { font-size: 1.75rem; font-weight: 900; margin-bottom: 0.5rem; }
+    .yemen-digital-banner p { opacity: 0.9; margin-bottom: 1rem; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .contact-card { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: var(--radius); padding: 1rem; text-align: center; color: white; text-decoration: none; transition: var(--transition); border: 1px solid rgba(255,255,255,0.1); }
+    .contact-card:hover { background: rgba(255,255,255,0.2); transform: translateY(-3px); }
+    .contact-card .icon { font-size: 1.5rem; margin-bottom: 0.5rem; display: block; }
+    .contact-card .label { font-size: 0.8rem; opacity: 0.8; }
+    .contact-card .value { font-weight: 700; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-section" onclick="window.location.href='index.html'" style="cursor:pointer">
+        <div class="logo-icon">📚</div>
+        <div class="logo-text">
+          <span class="logo-title">مكتبة مركز الحاسوب</span>
+          <span class="logo-subtitle">جامعة إب - IUCCIT</span>
+        </div>
+      </div>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link"><span>🏠</span> الرئيسية</a>
+        <a href="admin.html" class="nav-link"><span>⚙️</span> لوحة التحكم</a>
+        <a href="#achievements" class="nav-link active"><span>🏆</span> إنجازاتي</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="achievements-hero">
+    <div style="position:relative;z-index:1;max-width:800px;margin:0 auto;padding:0 1.5rem">
+      <img src="1000240510.jpg" alt="الباشمهندس خالد سلمان" class="owner-photo" onerror="this.style.display='none'">
+      <h1>الباشمهندس خالد سلمان</h1>
+      <p class="title">💻 مهندس برمجيات | 🤖 مطور ذكاء اصطناعي | 🚀 رائد تقني</p>
+      <p style="opacity:0.8;max-width:600px;margin:0 auto 1.5rem">مؤسس منصة اليمن الرقمي ومطور العديد من المنصات والتطبيقات الذكية في مجالات الذكاء الاصطناعي والأمن السيبراني وتقنية المعلومات</p>
+
+      <div class="contact-badges">
+        <a href="https://wa.me/967783701365" class="contact-badge" target="_blank">
+          <span>📱</span> واتساب: 783701365
+        </a>
+        <a href="https://t.me/kshskshg" class="contact-badge" target="_blank">
+          <span>✈️</span> تلجرام: @kshskshg
+        </a>
+        <a href="https://wa.me/967783701366" class="contact-badge" target="_blank">
+          <span>📱</span> واتساب إدارة: 783701366
+        </a>
+        <a href="tel:+967779435445" class="contact-badge">
+          <span>📞</span> 779435445
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- Yemen Digital Banner -->
+    <div class="yemen-digital-banner">
+      <h2>🌐 اليمن الرقمي</h2>
+      <p>منصة اليمن الرقمي - خدمات الذكاء الاصطناعي وسوق العمل والبروميات والكلاء الذكيين</p>
+      <a href="https://preview-react-9b0nox-hmlzoati7pxyzha8upqdgk.onspace.build/auth?invite=yemen-digital-2027" target="_blank" class="btn btn-lg" style="background:white;color:#dc2626">
+        <span>🚀</span> زيارة المنصة
+      </a>
+    </div>
+
+    <!-- Main Achievements -->
+    <h2 class="section-title"><span>🏆</span> أبرز الإنجازات والمشاريع</h2>
+    <p class="section-subtitle">مجموعة من المنصات والتطبيقات المطورة بالذكاء الاصطناعي</p>
+
+    <div class="achievements-grid">
+      <!-- Pareto Agent -->
+      <div class="achievement-card">
+        <div class="card-header">
+          <h3><span>⚡</span> وكيل باريتو الذكي Pro</h3>
+        </div>
+        <div class="card-body">
+          <p>وكيل ذكي يتعلم ويتطور تلقائياً بـ 6 شخصيات ذكية، يحلل الأهداف ويرتب المهام، يعمل بدون إنترنت ومتصل بـ Gemini AI</p>
+          <a href="https://velvety-ganache-31caea.netlify.app/" target="_blank" class="achievement-link">
+            <span>🔗</span> فتح الوكيل الآن →
+          </a>
+        </div>
+      </div>
+
+      <!-- Yemen Digital Platform -->
+      <div class="achievement-card">
+        <div class="card-header">
+          <h3><span>🌐</span> منصة اليمن الرقمي</h3>
+        </div>
+        <div class="card-body">
+          <p>منصة شاملة تقدم خدمات الذكاء الاصطناعي، سوق العمل، البروميات، كلاء الأدوات، والكتب الإلكترونية</p>
+          <a href="https://preview-react-9bj7lp-yozh4u3my3nfnettepyyho.onspace.build" target="_blank" class="achievement-link">
+            <span>🔗</span> زيارة المنصة →
+          </a>
+        </div>
+      </div>
+
+      <!-- Medad Platform -->
+      <div class="achievement-card">
+        <div class="card-header">
+          <h3><span>🚀</span> منصة مداد | Medad</h3>
+        </div>
+        <div class="card-body">
+          <p>منصة الذكاء الاصطناعي العربية الأولى - بناء مواقع، توليد صور احترافية، تنسيق الكتب والملازم</p>
+          <a href="https://preview-react-9bu32t-kstjfnqkeyt4z7uexaagda.onspace.build" target="_blank" class="achievement-link">
+            <span>🔗</span> زيارة المنصة →
+          </a>
+        </div>
+      </div>
+
+      <!-- AI Doctor -->
+      <div class="achievement-card">
+        <div class="card-header">
+          <h3><span>🩺</span> الطبيب الذكي</h3>
+        </div>
+        <div class="card-body">
+          <p>تشخيص الحالات الصحية بالكامل بالذكاء الاصطناعي والحصول على خدماتها واستطلاع نتائج الفحص</p>
+          <a href="https://284cdc4e-c1bd-41d6-89d5-d256a9737b06-00-1scmhvp11u6rm.pike.replit.dev/" target="_blank" class="achievement-link">
+            <span>🔗</span> تجربة التطبيق →
+          </a>
+        </div>
+      </div>
+
+      <!-- Protect Yourself -->
+      <div class="achievement-card">
+        <div class="card-header">
+          <h3><span>🛡️</span> تطبيق "أحمي نفسك"</h3>
+        </div>
+        <div class="card-body">
+          <p>وكيل حماية شخصي ذكي يفحص جهازك من الفيروسات والتهديدات مجاناً بالذكاء الاصطناعي</p>
+          <a href="https://preview-react-9buim8-zcevif5aswobb6achcdqif.onspace.build/" target="_blank" class="achievement-link">
+            <span>🔗</span> تجربة التطبيق →
+          </a>
+        </div>
+      </div>
+
+      <!-- Ostoura Advertising -->
+      <div class="achievement-card">
+        <div class="card-header">
+          <h3><span>📢</span> منصة الأسطورة للدعاية</h3>
+        </div>
+        <div class="card-body">
+          <p>منصة متكاملة للدعاية والإعلان بتقنيات الذكاء الاصطناعي</p>
+          <a href="https://ai-ostoura-advertising.vercel.app" target="_blank" class="achievement-link">
+            <span>🔗</span> زيارة المنصة →
+          </a>
+        </div>
+      </div>
+
+      <!-- HTML Learning -->
+      <div class="achievement-card">
+        <div class="card-header">
+          <h3><span>📖</span> تعلم HTML</h3>
+        </div>
+        <div class="card-body">
+          <p>موقع تعليمي متكامل لتعلم HTML خلال 6 محاضرات مع اختبار تفاعلي</p>
+          <a href="https://cheery-sawine-6e4225.netlify.app" target="_blank" class="achievement-link">
+            <span>🔗</span> بدء التعلم →
+          </a>
+        </div>
+      </div>
+
+      <!-- AI Agent Khalid -->
+      <div class="achievement-card">
+        <div class="card-header">
+          <h3><span>🤖</span> الوكيل الذكي - خالد</h3>
+        </div>
+        <div class="card-body">
+          <p>وكيل ذكي متخصص يقدم خدمات متنوعة بالذكاء الاصطناعي</p>
+          <a href="https://ai-agent-khalid-bl2s.vercel.app" target="_blank" class="achievement-link">
+            <span>🔗</span> تجربة الوكيل →
+          </a>
+        </div>
+      </div>
+
+      <!-- YemenChat -->
+      <div class="achievement-card">
+        <div class="card-header">
+          <h3><span>💬</span> يمن شات YemenChat</h3>
+        </div>
+        <div class="card-body">
+          <p>منصة دردشة يمنية متكاملة</p>
+          <a href="https://yemenchat-khalid--amkhaldalnsy.replit.app" target="_blank" class="achievement-link">
+            <span>🔗</span> فتح التطبيق →
+          </a>
+        </div>
+      </div>
+
+      <!-- Snd Cloud -->
+      <div class="achievement-card">
+        <div class="card-header">
+          <h3><span>☁️</span> منصة سند السحابية</h3>
+        </div>
+        <div class="card-body">
+          <p>منصة سحابية لرفع الملفات والمستندات - مجموعة سند للحلول التقنية واللوجستية</p>
+          <a href="https://preview-react-9bu7se-ccgxejwsryjfv4s74cky7e.onspace.build/" target="_blank" class="achievement-link">
+            <span>🔗</span> زيارة المنصة →
+          </a>
+        </div>
+      </div>
+
+      <!-- Food Detection -->
+      <div class="achievement-card">
+        <div class="card-header">
+          <h3><span>🍎</span> منصة كشف الأغذية</h3>
+        </div>
+        <div class="card-body">
+          <p>منصة ذكية لكشف وتحليل الأغذية بالذكاء الاصطناعي</p>
+          <a href="https://preview-react-9bu91f-4kaqe65fnxycso4sejbtom.onspace.build" target="_blank" class="achievement-link">
+            <span>🔗</span> تجربة المنصة →
+          </a>
+        </div>
+      </div>
+
+      <!-- Weather App -->
+      <div class="achievement-card">
+        <div class="card-header">
+          <h3><span>🌤️</span> تطبيق الطقس</h3>
+        </div>
+        <div class="card-body">
+          <p>تطبيق متكامل لمعرفة حالة الطقس</p>
+          <a href="http://super-axolotl-d6e88b.netlify.app" target="_blank" class="achievement-link">
+            <span>🔗</span> تجربة التطبيق →
+          </a>
+        </div>
+      </div>
+
+      <!-- Damascus Library -->
+      <div class="achievement-card">
+        <div class="card-header">
+          <h3><span>📚</span> مكتبة دمشق</h3>
+        </div>
+        <div class="card-body">
+          <p>منصة مكتبة إلكترونية متكاملة</p>
+          <a href="https://preview-react-9bulba-af2ruuesrmbkn8seznfovo.onspace.build" target="_blank" class="achievement-link">
+            <span>🔗</span> زيارة المكتبة →
+          </a>
+        </div>
+      </div>
+
+      <!-- AI Companion -->
+      <div class="achievement-card">
+        <div class="card-header">
+          <h3><span>🧑‍💻</span> الرفيق الذكي</h3>
+        </div>
+        <div class="card-body">
+          <p>رفيق ذكي يعمل بالذكاء الاصطناعي</p>
+          <a href="https://ai-companion--jwas7856.replit.app/" target="_blank" class="achievement-link">
+            <span>🔗</span> تجربة الرفيق →
+          </a>
+        </div>
+      </div>
+
+      <!-- AI Video Creator -->
+      <div class="achievement-card">
+        <div class="card-header">
+          <h3><span>🎬</span> AI Video Creator</h3>
+        </div>
+        <div class="card-body">
+          <p>تطبيق تصميم صور وفيديوهات ويقدم خدمات كبيرة بالذكاء الاصطناعي</p>
+          <a href="https://replit.com/@asdggf76655568/AI-Video-Creator" target="_blank" class="achievement-link">
+            <span>🔗</span> تجربة التطبيق →
+          </a>
+        </div>
+      </div>
+
+      <!-- Islamic Knowledge -->
+      <div class="achievement-card">
+        <div class="card-header">
+          <h3><span>🕌</span> مركز المعرفة الإسلامي</h3>
+        </div>
+        <div class="card-body">
+          <p>منصة شاملة للمعرفة الإسلامية</p>
+          <a href="https://islamic-knowledge-hub--alshabahgabril.replit.app" target="_blank" class="achievement-link">
+            <span>🔗</span> زيارة المركز →
+          </a>
+        </div>
+      </div>
+
+      <!-- Khalid Digital Platform -->
+      <div class="achievement-card">
+        <div class="card-header">
+          <h3><span>🌐</span> منصة خالد الرقمية الشاملة</h3>
+        </div>
+        <div class="card-body">
+          <p>منصة رقمية شاملة تجمع جميع الخدمات</p>
+          <a href="https://khalid-digital-platform.onrender.com" target="_blank" class="achievement-link">
+            <span>🔗</span> زيارة المنصة →
+          </a>
+        </div>
+      </div>
+
+      <!-- Aswaq Ib -->
+      <div class="achievement-card">
+        <div class="card-header">
+          <h3><span>🛒</span> منصة أسواق إب</h3>
+        </div>
+        <div class="card-body">
+          <p>منصة تجارية إلكترونية لأسواق إب</p>
+          <a href="https://xsrowwgru3a52.kimi.page/" target="_blank" class="achievement-link">
+            <span>🔗</span> زيارة المنصة →
+          </a>
+        </div>
+      </div>
+
+      <!-- Telegram Bot -->
+      <div class="achievement-card">
+        <div class="card-header">
+          <h3><span>🤖</span> مساعدك الذكي - بوت تلجرام</h3>
+        </div>
+        <div class="card-body">
+          <p>بوت ذكاء اصطناعي على تلجرام للتلخيص والترجمة والإنتاجية</p>
+          <a href="https://t.me/khaleddigitalbot" target="_blank" class="achievement-link">
+            <span>🔗</span> فتح البوت →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div style="background:linear-gradient(135deg, var(--gray-900), #1e1b4b);border-radius:var(--radius-lg);padding:2.5rem;margin-top:3rem;color:white;text-align:center">
+      <h2 style="font-size:1.75rem;font-weight:900;margin-bottom:0.5rem">📞 تواصل معي</h2>
+      <p style="opacity:0.8;margin-bottom:1.5rem">للاستفسارات والتعاون والمشاريع التقنية</p>
+
+      <div class="contact-grid">
+        <a href="https://wa.me/967783701365" class="contact-card" target="_blank">
+          <span class="icon">📱</span>
+          <span class="label">واتساب</span>
+          <span class="value">783701365</span>
+        </a>
+        <a href="https://wa.me/967783701366" class="contact-card" target="_blank">
+          <span class="icon">📱</span>
+          <span class="label">واتساب إدارة</span>
+          <span class="value">783701366</span>
+        </a>
+        <a href="tel:+967779435445" class="contact-card">
+          <span class="icon">📞</span>
+          <span class="label">هاتف</span>
+          <span class="value">779435445</span>
+        </a>
+        <a href="https://t.me/kshskshg" class="contact-card" target="_blank">
+          <span class="icon">✈️</span>
+          <span class="label">تلجرام</span>
+          <span class="value">@kshskshg</span>
+        </a>
+        <a href="https://whatsapp.com/channel/0029Vb6yu833QxRy2ETpjo14" class="contact-card" target="_blank">
+          <span class="icon">📢</span>
+          <span class="label">قناة واتساب</span>
+          <span class="value">انضم الآن</span>
+        </a>
+        <a href="https://chat.whatsapp.com/EZNenZRfmcBACmA78roWzy" class="contact-card" target="_blank">
+          <span class="icon">👥</span>
+          <span class="label">مجموعة واتساب</span>
+          <span class="value">انضم الآن</span>
+        </a>
+        <a href="https://t.me/hsksgshw" class="contact-card" target="_blank">
+          <span class="icon">📡</span>
+          <span class="label">قناة تلجرام</span>
+          <span class="value">@hsksgshw</span>
+        </a>
+        <a href="https://t.me/IUCCIT" class="contact-card" target="_blank">
+          <span class="icon">🏛️</span>
+          <span class="label">قناة مركز الحاسوب</span>
+          <span class="value">@IUCCIT</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h4>📚 مكتبة مركز الحاسوب</h4>
+          <p>منصة أكاديمية شاملة لطلاب مركز الحاسوب وتقنية المعلومات - جامعة إب</p>
+        </div>
+        <div class="footer-section">
+          <h4>روابط سريعة</h4>
+          <a href="index.html">الرئيسية</a>
+          <a href="admin.html">لوحة التحكم</a>
+          <a href="https://t.me/IUCCIT" target="_blank">قناة التلجرام</a>
+        </div>
+        <div class="footer-section">
+          <h4>الباشمهندس خالد سلمان</h4>
+          <p>مؤسس المنصة ومطورها</p>
+          <p>📱 +967 783 701 365</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 مكتبة مركز الحاسوب - جامعة إب | جميع الحقوق محفوظة للباشمهندس خالد سلمان</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const showToast = (message, type = 'info') => {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+      toast.innerHTML = `<span>${icons[type]}</span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    };
+  </script>
+</body>
+</html>

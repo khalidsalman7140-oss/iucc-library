@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>لوحة التحكم | مكتبة مركز الحاسوب</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .admin-nav { background: var(--gray-900); color: white; padding: 1rem 1.5rem; }
+    .admin-nav-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .admin-nav h1 { font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem; }
+    .admin-nav a { color: var(--gray-400); text-decoration: none; font-weight: 600; transition: var(--transition); }
+    .admin-nav a:hover { color: white; }
+    .admin-tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; background: white; padding: 0.5rem; border-radius: var(--radius); box-shadow: var(--shadow-sm); border: 1px solid var(--gray-100); overflow-x: auto; }
+    .admin-tab { padding: 0.625rem 1.25rem; border-radius: var(--radius-sm); border: none; background: transparent; color: var(--gray-600); font-family: inherit; font-weight: 600; cursor: pointer; transition: var(--transition); white-space: nowrap; }
+    .admin-tab:hover { background: var(--gray-100); }
+    .admin-tab.active { background: linear-gradient(135deg, var(--gray-900), var(--gray-800)); color: white; }
+    .admin-panel { display: none; }
+    .admin-panel.active { display: block; animation: fadeInUp 0.4s ease; }
+    .chart-bar { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem; }
+    .chart-bar-label { width: 120px; font-size: 0.85rem; font-weight: 600; color: var(--gray-700); text-align: left; }
+    .chart-bar-track { flex: 1; height: 28px; background: var(--gray-100); border-radius: 14px; overflow: hidden; position: relative; }
+    .chart-bar-fill { height: 100%; border-radius: 14px; display: flex; align-items: center; justify-content: flex-end; padding: 0 0.75rem; color: white; font-weight: 700; font-size: 0.8rem; transition: width 1s ease; }
+    .verification-card { background: linear-gradient(135deg, #fef3c7, #fffbeb); border: 2px solid #f59e0b; border-radius: var(--radius); padding: 1.5rem; text-align: center; margin-bottom: 2rem; }
+    .verification-card h3 { color: #92400e; margin-bottom: 0.5rem; }
+    .verification-card .code { font-size: 2.5rem; font-weight: 900; color: #b45309; letter-spacing: 8px; font-family: monospace; background: white; padding: 0.5rem 1.5rem; border-radius: var(--radius-sm); display: inline-block; margin: 0.5rem 0; }
+  </style>
+</head>
+<body style="background: var(--gray-50)">
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Admin Nav -->
+  <nav class="admin-nav">
+    <div class="admin-nav-inner">
+      <h1><span>⚙️</span> لوحة التحكم - مكتبة مركز الحاسوب</h1>
+      <div style="display:flex;gap:1.5rem;align-items:center">
+        <a href="index.html">🏠 الموقع الرئيسي</a>
+        <a href="achievements.html">🏆 الإنجازات</a>
+        <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">🚪 خروج</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container" style="padding-top:2rem">
+    <!-- Verification Card for Printing -->
+    <div class="verification-card" id="verificationCard">
+      <h3>🎓 بطاقة تحقق الطالب</h3>
+      <p style="color:#92400e;font-size:0.9rem">اطبع هذه البطاقة واعرضها في الكلية للتحقق</p>
+      <div class="code" id="verifyCode">IUCC-2026</div>
+      <div style="display:flex;gap:0.75rem;justify-content:center;margin-top:1rem">
+        <button class="btn btn-primary" onclick="generateNewCode()">🔄 توليد كود جديد</button>
+        <button class="btn btn-secondary" onclick="window.print()">🖨️ طباعة</button>
+      </div>
+      <div style="margin-top:1rem;padding-top:1rem;border-top:1px dashed #f59e0b">
+        <p style="font-size:0.8rem;color:#92400e">📅 تاريخ الإصدار: <span id="issueDate"></span></p>
+        <p style="font-size:0.8rem;color:#92400e">👤 المسؤول: الباشمهندس خالد سلمان</p>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="admin-stats-grid" id="adminStats"></div>
+
+    <!-- Tabs -->
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchAdminTab('files')">📁 الملفات</button>
+      <button class="admin-tab" onclick="switchAdminTab('users')">👥 المستخدمين</button>
+      <button class="admin-tab" onclick="switchAdminTab('activities')">📊 النشاطات</button>
+      <button class="admin-tab" onclick="switchAdminTab('upload')">⬆️ رفع ملف</button>
+      <button class="admin-tab" onclick="switchAdminTab('analytics')">📈 إحصائيات</button>
+    </div>
+
+    <!-- Files Panel -->
+    <div class="admin-panel active" id="panel-files">
+      <h3 style="margin-bottom:1rem;font-size:1.25rem;font-weight:800">📁 جميع الملفات</h3>
+      <div class="data-table" style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>الملف</th>
+              <th>التخصص</th>
+              <th>الفئة</th>
+              <th>الحجم</th>
+              <th>الرافع</th>
+              <th>التاريخ</th>
+              <th>التنزيلات</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="adminFilesTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Users Panel -->
+    <div class="admin-panel" id="panel-users">
+      <h3 style="margin-bottom:1rem;font-size:1.25rem;font-weight:800">👥 المستخدمين المسجلين</h3>
+      <div class="data-table" style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>الاسم</th>
+              <th>البريد</th>
+              <th>تاريخ التسجيل</th>
+              <th>الملفات</th>
+              <th>التنزيلات</th>
+            </tr>
+          </thead>
+          <tbody id="adminUsersTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Activities Panel -->
+    <div class="admin-panel" id="panel-activities">
+      <h3 style="margin-bottom:1rem;font-size:1.25rem;font-weight:800">📊 سجل النشاطات</h3>
+      <div class="data-table" style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>الوقت</th>
+              <th>المستخدم</th>
+              <th>النوع</th>
+              <th>الملف</th>
+              <th>التخصص</th>
+            </tr>
+          </thead>
+          <tbody id="adminActivitiesTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Upload Panel -->
+    <div class="admin-panel" id="panel-upload">
+      <h3 style="margin-bottom:1rem;font-size:1.25rem;font-weight:800">⬆️ رفع ملف من لوحة التحكم</h3>
+      <div style="background:white;border-radius:var(--radius-lg);padding:2rem;box-shadow:var(--shadow)">
+        <form id="adminUploadForm">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem">
+            <div class="form-group">
+              <label>اسم الملف</label>
+              <input type="text" class="form-control" id="adminUploadName" required>
+            </div>
+            <div class="form-group">
+              <label>التخصص</label>
+              <select class="form-control" id="adminUploadSpecialty" required>
+                <option value="ai">🤖 الذكاء الاصطناعي</option>
+                <option value="cyber">🛡️ الأمن السيبراني</option>
+                <option value="it">💻 تقنية المعلومات</option>
+                <option value="decor">🏠 التصميم الداخلي</option>
+                <option value="graphic">🎨 التصميم الجرافيكي</option>
+                <option value="network">🌐 شبكات الحاسوب</option>
+                <option value="database">🗄️ إدارة قواعد البيانات</option>
+                <option value="software">⚙️ هندسة البرمجيات</option>
+                <option value="multimedia">🎬 الوسائط المتعددة</option>
+                <option value="web">🌐 تطوير الويب</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1rem">
+            <div class="form-group">
+              <label>الفئة</label>
+              <select class="form-control" id="adminUploadCategory" required>
+                <option value="books">📚 كتاب</option>
+                <option value="summaries">📝 ملخص</option>
+                <option value="exams">📋 نموذج اختبار</option>
+                <option value="images">🖼️ صور</option>
+                <option value="archives">📦 ملف مضغوط</option>
+                <option value="videos">🎬 فيديو</option>
+                <option value="audio">🎵 صوتي</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>الملف</label>
+              <input type="file" class="form-control" id="adminUploadFile" required>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:1rem">
+            <label>وصف الملف</label>
+            <textarea class="form-control" id="adminUploadDesc" rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="margin-top:1rem">
+            <span>⬆️</span> رفع الملف
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Analytics Panel -->
+    <div class="admin-panel" id="panel-analytics">
+      <h3 style="margin-bottom:1rem;font-size:1.25rem;font-weight:800">📈 إحصائيات التخصصات</h3>
+      <div style="background:white;border-radius:var(--radius-lg);padding:2rem;box-shadow:var(--shadow)" id="analyticsContent">
+        <div class="loading-spinner"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/db.js"></script>
+  <script>
+    const SPECIALTIES = [
+      { id: 'ai', name: 'الذكاء الاصطناعي', icon: '🤖', color: '#0ea5e9' },
+      { id: 'cyber', name: 'الأمن السيبراني', icon: '🛡️', color: '#ef4444' },
+      { id: 'it', name: 'تقنية المعلومات', icon: '💻', color: '#10b981' },
+      { id: 'decor', name: 'التصميم الداخلي', icon: '🏠', color: '#f59e0b' },
+      { id: 'graphic', name: 'التصميم الجرافيكي', icon: '🎨', color: '#8b5cf6' },
+      { id: 'network', name: 'شبكات الحاسوب', icon: '🌐', color: '#06b6d4' },
+      { id: 'database', name: 'إدارة قواعد البيانات', icon: '🗄️', color: '#ec4899' },
+      { id: 'software', name: 'هندسة البرمجيات', icon: '⚙️', color: '#6366f1' },
+      { id: 'multimedia', name: 'الوسائط المتعددة', icon: '🎬', color: '#f97316' },
+      { id: 'web', name: 'تطوير الويب', icon: '🌐', color: '#14b8a6' }
+    ];
+
+    const CATEGORIES = {
+      books: 'كتاب', summaries: 'ملخص', exams: 'اختبار', images: 'صور',
+      archives: 'مضغوط', videos: 'فيديو', audio: 'صوتي'
+    };
+
+    const showToast = (message, type = 'info') => {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+      toast.innerHTML = `<span>${icons[type]}</span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    };
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await IUCC_DB.initDB();
+      document.getElementById('issueDate').textContent = new Date().toLocaleDateString('ar-SA');
+      await renderAdminStats();
+      await renderFilesTable();
+      await renderUsersTable();
+      await renderActivitiesTable();
+      await renderAnalytics();
+      setupAdminUpload();
+    });
+
+    const renderAdminStats = async () => {
+      const stats = await Promise.all([
+        IUCC_DB.getStat('totalFiles'),
+        IUCC_DB.getStat('totalUsers'),
+        IUCC_DB.getStat('totalVisits'),
+        IUCC_DB.getStat('totalDownloads')
+      ]);
+
+      const cards = [
+        { icon: '📁', value: stats[0], label: 'إجمالي الملفات', color: '#0ea5e9', bg: '#e0f2fe' },
+        { icon: '👥', value: stats[1], label: 'المستخدمين', color: '#10b981', bg: '#d1fae5' },
+        { icon: '👁️', value: stats[2], label: 'الزيارات', color: '#8b5cf6', bg: '#ede9fe' },
+        { icon: '⬇️', value: stats[3], label: 'التنزيلات', color: '#f59e0b', bg: '#ffedd5' }
+      ];
+
+      document.getElementById('adminStats').innerHTML = cards.map(c => `
+        <div class="admin-stat-card">
+          <div class="stat-icon" style="background:${c.bg};color:${c.color}">${c.icon}</div>
+          <div class="stat-value">${c.value}</div>
+          <div class="stat-label">${c.label}</div>
+        </div>
+      `).join('');
+    };
+
+    const renderFilesTable = async () => {
+      const files = await IUCC_DB.getAllItems('files');
+      const tbody = document.getElementById('adminFilesTable');
+
+      if (files.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--gray-400)">لا توجد ملفات</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = files.slice().reverse().map((f, i) => {
+        const spec = SPECIALTIES.find(s => s.id === f.specialty);
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${f.name}</strong></td>
+            <td>${spec ? spec.icon + ' ' + spec.name : f.specialty}</td>
+            <td>${CATEGORIES[f.category] || f.category}</td>
+            <td>${f.size}</td>
+            <td>${f.uploader || 'غير معروف'}</td>
+            <td>${new Date(f.createdAt).toLocaleDateString('ar-SA')}</td>
+            <td>${f.downloads || 0}</td>
+            <td>
+              <button class="btn btn-danger btn-sm" onclick="deleteAdminFile(${f.id})">🗑️</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    };
+
+    const renderUsersTable = async () => {
+      const users = await IUCC_DB.getAllItems('users');
+      const tbody = document.getElementById('adminUsersTable');
+
+      if (users.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--gray-400)">لا يوجد مستخدمين مسجلين</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = users.map((u, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${u.name}</strong></td>
+          <td>${u.email}</td>
+          <td>${new Date(u.createdAt).toLocaleDateString('ar-SA')}</td>
+          <td>${u.uploads || 0}</td>
+          <td>${u.downloads || 0}</td>
+        </tr>
+      `).join('');
+    };
+
+    const renderActivitiesTable = async () => {
+      const activities = await IUCC_DB.getRecentActivities(100);
+      const tbody = document.getElementById('adminActivitiesTable');
+
+      if (activities.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--gray-400)">لا توجد نشاطات</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = activities.map(a => `
+        <tr>
+          <td>${new Date(a.timestamp).toLocaleString('ar-SA')}</td>
+          <td><strong>${a.userName}</strong></td>
+          <td><span class="badge badge-${a.type === 'upload' ? 'green' : 'blue'}">${a.type === 'upload' ? '⬆️ رفع' : '⬇️ تنزيل'}</span></td>
+          <td>${a.fileName || '-'}</td>
+          <td>${a.specialty || '-'}</td>
+        </tr>
+      `).join('');
+    };
+
+    const renderAnalytics = async () => {
+      const files = await IUCC_DB.getAllItems('files');
+      const specCounts = {};
+      SPECIALTIES.forEach(s => specCounts[s.id] = 0);
+      files.forEach(f => { if (specCounts[f.specialty] !== undefined) specCounts[f.specialty]++; });
+
+      const maxCount = Math.max(...Object.values(specCounts), 1);
+
+      document.getElementById('analyticsContent').innerHTML = `
+        <h4 style="margin-bottom:1.5rem;font-weight:700">توزيع الملفات حسب التخصص</h4>
+        ${SPECIALTIES.map(s => {
+          const count = specCounts[s.id] || 0;
+          const pct = Math.round((count / maxCount) * 100);
+          return `
+            <div class="chart-bar">
+              <span class="chart-bar-label">${s.icon} ${s.name}</span>
+              <div class="chart-bar-track">
+                <div class="chart-bar-fill" style="width:${pct}%;background:linear-gradient(90deg, ${s.color}, ${s.color}dd)">${count}</div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    };
+
+    const setupAdminUpload = () => {
+      document.getElementById('adminUploadForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fileInput = document.getElementById('adminUploadFile');
+        const file = fileInput.files[0];
+        if (!file) { showToast('اختر ملفاً', 'error'); return; }
+
+        const btn = e.target.querySelector('button[type="submit"]');
+        btn.innerHTML = '<span>⏳</span> جارٍ الرفع...';
+        btn.disabled = true;
+
+        try {
+          const blob = new Blob([await file.arrayBuffer()], { type: file.type });
+          const ext = file.name.split('.').pop().toLowerCase();
+          const typeMap = { pdf: 'pdf', doc: 'doc', docx: 'docx', zip: 'zip', rar: 'rar', jpg: 'image', jpeg: 'image', png: 'image', mp4: 'mp4', mp3: 'mp3' };
+
+          await IUCC_DB.addFile({
+            name: document.getElementById('adminUploadName').value,
+            specialty: document.getElementById('adminUploadSpecialty').value,
+            category: document.getElementById('adminUploadCategory').value,
+            type: typeMap[ext] || ext,
+            size: (file.size / 1024 / 1024).toFixed(2) + ' MB',
+            description: document.getElementById('adminUploadDesc').value || '',
+            blob: blob,
+            uploader: 'الباشمهندس خالد سلمان',
+            uploaderId: 'admin',
+            downloads: 0,
+            createdAt: new Date().toISOString()
+          });
+
+          showToast('تم رفع الملف بنجاح!', 'success');
+          e.target.reset();
+          await renderFilesTable();
+          await renderAdminStats();
+          await renderAnalytics();
+        } catch (err) {
+          showToast('خطأ: ' + err.message, 'error');
+        } finally {
+          btn.innerHTML = '<span>⬆️</span> رفع الملف';
+          btn.disabled = false;
+        }
+      });
+    };
+
+    const deleteAdminFile = async (id) => {
+      if (!confirm('حذف الملف نهائياً؟')) return;
+      await IUCC_DB.deleteFile(id);
+      showToast('تم الحذف', 'success');
+      await renderFilesTable();
+      await renderAdminStats();
+      await renderAnalytics();
+    };
+
+    const switchAdminTab = (tab) => {
+      document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+      event.target.classList.add('active');
+      document.getElementById(`panel-${tab}`).classList.add('active');
+    };
+
+    const generateNewCode = () => {
+      const code = 'IUCC-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+      document.getElementById('verifyCode').textContent = code;
+      document.getElementById('issueDate').textContent = new Date().toLocaleDateString('ar-SA');
+      showToast('تم توليد كود جديد', 'success');
+    };
+
+    const logoutAdmin = () => {
+      window.location.href = 'index.html';
+    };
+  </script>
+</body>
+</html>
